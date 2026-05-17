@@ -52,6 +52,7 @@ body {
     overflow: hidden;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.05);
     border-radius: 1rem;
+    height: 40rem;
 }
 
 .about-image img {
@@ -83,11 +84,12 @@ body {
 
 .title {
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(32px, 5vw, 48px);
+    font-size: clamp(32px, 5vw, 45px);
     font-weight: 800;
     line-height: 1.1;
     color: white;
     margin-bottom: 30px;
+    width: 100%;
 }
 
 .story {
@@ -113,6 +115,10 @@ body {
 .mission-box p {
     color: var(--pure-text-light);
     font-size: 16px;
+}
+
+.mission-box  li{
+    list-style: none;
 }
 
 .stats-grid {
