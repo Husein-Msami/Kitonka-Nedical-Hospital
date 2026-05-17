@@ -1,0 +1,102 @@
+.navigation {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    padding: 1.5rem 0;
+    background: #0056b3;
+    backdrop-filter:blur(10px);
+    border-bottom: 1px solid black;
+
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+}
+
+.nav_wraper {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.mob_menu {
+    display: none;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    
+}
+
+.menu li a {
+    text-decoration: none;
+    color: white;
+}
+
+.menu.active{
+    display: flex;
+}
+
+.letsTalk{
+    padding: .8rem 1.5rem;
+    text-decoration: none;
+    background: blue;
+    color:white;
+    border-radius: .5rem;
+}
+
+@media screen and (max-width:600px){
+    .nav_wraper{
+        padding: 0 3rem;
+        justify-content: space-between;
+    }
+
+    .mob_menu {
+        display: flex;
+        font-size: 1.5rem;
+    }
+
+.menu {
+        position: absolute;
+        top: 6rem;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        background: red;
+        width: 100%;
+        padding: 3rem 0;
+        gap: 0;  
+    }
+
+    .menu li a {
+        text-decoration: none;
+        color: rgb(233,233,233);
+        width: 100%;
+        display: block;
+        padding: 1rem 0 ;
+        text-align: center;
+    }
+
+    .menu li a:hover{
+        background: rgb(233, 233, 233);
+        color: red;
+    }
+
+        .letsTalk {
+            padding: .4rem ;
+            text-decoration: none;
+            background: blue;
+            color: white;
+            border-radius: .5rem;
+            display: none;
+        }
+    
+}
