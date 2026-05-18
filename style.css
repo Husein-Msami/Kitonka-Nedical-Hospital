@@ -34,7 +34,7 @@ body{
 
 .about{
     width: 100%;
-    padding: 2rem;
+    padding: 8rem 0;
     background-color: #2AAADD;
     z-index: 500;
 }
@@ -49,11 +49,24 @@ body{
 .service{
     width: 100%;
     padding: 4rem;
-    background: rgb(214, 214, 214);
+    background: rgb(241, 241, 241);
 
     z-index: 300;
 }
 
 .doctors{
     z-index: 200;
+}
+
+.blog{
+    width: 100%;
+    max-width: 1440px;
+    margin: auto;
+    padding: 8rem 2rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    
 }

@@ -29,3 +29,80 @@
 // tl.to('.header', {
 //     x:1000,
 // })
+
+
+// card slide
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const slider = document.getElementById('hc-slider');
+    const wrapper = document.querySelector('.hc-slider-wrapper');
+    const prevBtn = document.getElementById('hc-prev');
+    const nextBtn = document.getElementById('hc-next');
+    
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    // Mouse Events for Dragging
+    slider.addEventListener('mousedown', (e) => {
+        isDown = true;
+        slider.style.cursor = 'grabbing';
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = wrapper.scrollLeft;
+    });
+
+    slider.addEventListener('mouseleave', () => {
+        isDown = false;
+        slider.style.cursor = 'grab';
+    });
+
+    slider.addEventListener('mouseup', () => {
+        isDown = false;
+        slider.style.cursor = 'grab';
+    });
+
+    slider.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2; // scroll-fast
+        wrapper.scrollLeft = scrollLeft - walk;
+    });
+
+    // Touch Events for Mobile
+    slider.addEventListener('touchstart', (e) => {
+        isDown = true;
+        startX = e.touches[0].pageX - slider.offsetLeft;
+        scrollLeft = wrapper.scrollLeft;
+    }, { passive: true });
+
+    slider.addEventListener('touchend', () => {
+        isDown = false;
+    });
+
+    slider.addEventListener('touchmove', (e) => {
+        if (!isDown) return;
+        const x = e.touches[0].pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2;
+        wrapper.scrollLeft = scrollLeft - walk;
+    }, { passive: true });
+
+    // Buttons
+    const scrollAmount = 400; // Adjust based on card width + gap
+
+    nextBtn.addEventListener('click', () => {
+        wrapper.scrollBy({
+            left: scrollAmount,
+            behavior: 'smooth'
+        });
+    });
+
+    prevBtn.addEventListener('click', () => {
+        wrapper.scrollBy({
+            left: -scrollAmount,
+            behavior: 'smooth'
+        });
+    });
+});
